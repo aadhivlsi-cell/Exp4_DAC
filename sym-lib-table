@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "DacLib")(type "KiCad")(uri "${KIPRJMOD}/DacLib.kicad_sym")(options "")(descr "Experiment 4 symbols"))
+)

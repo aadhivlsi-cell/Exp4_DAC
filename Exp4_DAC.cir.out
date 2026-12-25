@@ -1,0 +1,27 @@
+* exp4_dac (esim netlist via kicad-cli kicadxml)
+.include lm_741.sub
+r1 va net__u1_in 8k
+r2 vb net__u1_in 4k
+r3 vc net__u1_in 2k
+r4 vd net__u1_in 1k
+r5 net__u1_in vout 1k
+xu1 unconnected__u1_null1_pad1 net__u1_in 0 vee unconnected__u1_null2_pad5 vout vcc unconnected__u1_nc_pad8 lm_741
+v1 va 0 pulse(0 5 312.5u 100n 100n 312.4u 625u)
+v2 vb 0 pulse(0 5 625u 100n 100n 624.9u 1250u)
+v3 vc 0 pulse(0 5 1250u 100n 100n 1249.9u 2500u)
+v4 vd 0 pulse(0 5 2500u 100n 100n 2499.9u 5000u)
+v5 vcc 0 15v
+v6 vee 0 -15v
+.save v(vd) v(vc) v(vb) v(va) v(vout) i(v5)
+.option method=gear reltol=1e-5
+.tran 10u 5m 0 10u
+.control
+set width=1000
+set numdgt=9
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end
